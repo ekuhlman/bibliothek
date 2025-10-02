@@ -10,6 +10,7 @@ This approach would require converting the Flask app to Vercel serverless functi
 4. Adapt authentication system for stateless functions
 
 ## Example structure:
+
 ```
 /api
   /books
