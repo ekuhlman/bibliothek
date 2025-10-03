@@ -1,0 +1,11 @@
+{
+  "services": [
+    {
+      "type": "web",
+      "name": "bibliothek-api",
+      "env": "python",
+      "buildCommand": "pip install -e .",
+      "startCommand": "gunicorn -w 4 -b :$PORT api.app:app"
+    }
+  ]
+}

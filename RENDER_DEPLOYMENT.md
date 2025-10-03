@@ -15,11 +15,13 @@ This guide will help you deploy BookLogr to Render using the Infrastructure as C
 First, push this repository to your GitHub account:
 
 ```bash
-# If you haven't set up your GitHub repo yet:
-git remote add origin https://github.com/YOUR_USERNAME/booklogr.git
+# Repository is already set up at:
+# git@github.com:ekuhlman/bibliothek.git
+
+# To push future changes:
 git add .
-git commit -m "Add Render deployment configuration"
-git push -u origin main
+git commit -m "Your commit message"
+git push origin main
 ```
 
 ### 2. Deploy to Render
