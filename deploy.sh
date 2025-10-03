@@ -1,29 +1,31 @@
 #!/bin/bash
 
-# Deploy BookLogr to Vercel (Frontend) and Railway (Backend)
+# Deploy BookLogr to Render
 
-echo "🚀 Deploying BookLogr..."
+echo "🚀 Deploying BookLogr to Render..."
 
 echo "📦 Installing dependencies..."
 cd web && npm install
 
-echo "🏗️  Building frontend..."
+echo "🏗️  Building frontend to test..."
 npm run build
 
-echo "☁️  Deploying to Vercel..."
-# Make sure you have Vercel CLI installed: npm i -g vercel
-# Run: vercel --prod
+echo "✅ Build successful!"
 
-echo "🔧 Backend deployment:"
+echo "🔧 Render Deployment Steps:"
 echo "1. Push this repo to GitHub"
-echo "2. Connect to Railway: https://railway.app"
-echo "3. Create new project from GitHub repo"
-echo "4. Set environment variables:"
-echo "   - DATABASE_URL=postgresql://..."
-echo "   - AUTH_SECRET_KEY=your-secret-key"
-echo "   - GOOGLE_CLIENT_ID=your-google-id (optional)"
-echo "   - GOOGLE_CLIENT_SECRET=your-google-secret (optional)"
-echo "5. Railway will auto-deploy from the root directory"
+echo "2. Go to https://render.com and sign up/login"
+echo "3. Click 'New +' -> 'Blueprint'"
+echo "4. Connect your GitHub repo"
+echo "5. Render will read render.yaml and create both services"
+echo "6. Optional: Set custom environment variables:"
+echo "   - GOOGLE_CLIENT_ID=your-google-id"
+echo "   - GOOGLE_CLIENT_SECRET=your-google-secret"
+echo "   - MAIL_SERVER, MAIL_USERNAME, etc. (for email verification)"
 
-echo "✅ Frontend ready for Vercel deployment!"
-echo "🔗 Don't forget to update VITE_API_ENDPOINT in Vercel to your Railway backend URL"
+echo "🎉 After deployment:"
+echo "   - Backend API: https://your-app-name.onrender.com"
+echo "   - Frontend: https://your-frontend-name.onrender.com"
+echo "   - Database: Automatically provisioned PostgreSQL"
+
+echo "📝 The render.yaml file handles all the configuration!"

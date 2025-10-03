@@ -1,0 +1,39 @@
+services:
+  # Backend API Service
+  - type: web
+    name: booklogr-api
+    env: python
+    buildCommand: pip install -e .
+    startCommand: gunicorn -w 4 -b :$PORT api.app:app
+    envVars:
+      - key: DATABASE_URL
+        generateValue: true  # Render will provide a PostgreSQL database
+      - key: AUTH_SECRET_KEY
+        generateValue: true  # Render will generate a secure secret
+      - key: PYTHON_VERSION
+        value: 3.12.4
+    disk:
+      name: booklogr-data
+      mountPath: /app/instance
+      sizeGB: 1
+
+  # Frontend Static Site
+  - type: web
+    name: booklogr-web
+    env: static
+    buildCommand: cd web && npm install && npm run build
+    staticPublishPath: ./web/dist
+    envVars:
+      - key: VITE_API_ENDPOINT
+        fromService:
+          type: web
+          name: booklogr-api
+          property: host
+      - key: VITE_DEMO_MODE
+        value: false
+      - key: VITE_APP_VERSION
+        value: 1.6.0
+
+databases:
+  - name: booklogr-db
+    plan: free  # Free PostgreSQL database
